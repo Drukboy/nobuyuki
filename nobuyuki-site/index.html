@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meet Nobuyuki: The Samurai Robot</title>
+<meta name="description" content="Nobuyuki is a small four-legged robot built to behave like a samurai. Clap and watch it perform.">
+<meta property="og:title" content="Meet Nobuyuki: The Samurai Robot">
+<meta property="og:image" content="nobuyuki-poster.jpg">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: a gold-leaf folding screen (byobu) as the ground; the clip hangs in the
+   centre as a mounted scroll (kakejiku); the description sits on a washi sheet below;
+   a seigaiha wave band closes the page. */
+:root{
+  --ground:#c8a44e; --seam:rgba(88,60,10,.22); --sheen:rgba(255,236,170,.55); --shade:rgba(120,82,20,.28);
+  --paper:#f3ead3; --ink:#1b1714; --ink-soft:#4a3f33; --gold:#a8822c; --rule:rgba(27,23,20,.18);
+  --shu:#b3311f; --seal-fg:#f6ecd6;
+  --ai:#1d2f4a; --mount-line:rgba(214,180,100,.5); --rod:#1b1714;
+  --wave-fill:#1d2f4a; --wave-line:#c8a44e;
+  --mist:rgba(255,240,190,.5); --mist-line:rgba(120,82,20,.35);
+  --art-blend:multiply; --art-op:.3; --art-filter:none; --screen:#0e0e10; --screen-fg:#f2e7cd; --screen-soft:rgba(242,231,205,.62);
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --brush:"Yuji Syuku","Shippori Mincho B1","Hiragino Mincho ProN",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#10141c; --seam:rgba(208,169,85,.13); --sheen:rgba(208,169,85,.10); --shade:rgba(0,0,0,.4);
+    --paper:#1a2029; --ink:#efe3c6; --ink-soft:#b9ad92; --gold:#d0a955; --rule:rgba(239,227,198,.16);
+    --shu:#cf4a34; --seal-fg:#f6ecd6;
+    --ai:#22375a; --mount-line:rgba(208,169,85,.45); --rod:#d0a955;
+    --wave-fill:#1a2740; --wave-line:#d0a955;
+    --art-blend:screen; --art-op:.2; --art-filter:invert(1) sepia(1); --mist:rgba(208,169,85,.10); --mist-line:rgba(208,169,85,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#10141c; --seam:rgba(208,169,85,.13); --sheen:rgba(208,169,85,.10); --shade:rgba(0,0,0,.4);
+  --paper:#1a2029; --ink:#efe3c6; --ink-soft:#b9ad92; --gold:#d0a955; --rule:rgba(239,227,198,.16);
+  --shu:#cf4a34; --seal-fg:#f6ecd6;
+  --ai:#22375a; --mount-line:rgba(208,169,85,.45); --rod:#d0a955;
+  --wave-fill:#1a2740; --wave-line:#d0a955;
+  --art-blend:screen; --art-op:.2; --art-filter:invert(1) sepia(1); --mist:rgba(208,169,85,.10); --mist-line:rgba(208,169,85,.3);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family:var(--body); font-size:17px; line-height:1.75; color:var(--ink);
+  background-color:var(--ground);
+  background-image:
+    linear-gradient(var(--seam) 1px,transparent 1px),
+    linear-gradient(90deg,var(--seam) 1px,transparent 1px),
+    radial-gradient(ellipse at 18% 8%,var(--sheen),transparent 55%),
+    radial-gradient(ellipse at 88% 62%,var(--shade),transparent 60%);
+  background-size:104px 104px,104px 104px,100% 100%,100% 100%;
+}
+.wrap{
+  max-width:60rem; margin-inline:auto; padding-block:clamp(2rem,6vw,4rem) clamp(2.5rem,6vw,4rem);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex; flex-direction:column; gap:clamp(2rem,5vw,3.25rem);
+}
+
+/* ---------- title ---------- */
+.hero{position:relative; display:grid; grid-template-columns:1fr; justify-items:center; text-align:center; gap:.9rem}
+.mist{position:absolute; height:22px; border-radius:11px; background:var(--mist); border:1px solid var(--mist-line); pointer-events:none}
+.mist.a{left:-4%; width:38%; top:6%}
+.mist.b{right:-2%; width:30%; top:44%}
+.mist.c{left:8%; width:24%; bottom:-2%}
+.kicker{position:relative; font-family:var(--brush); font-size:1.15rem; letter-spacing:.35em; padding-left:.35em; color:var(--shu); margin:0}
+h1{
+  position:relative; font-family:var(--display); font-weight:800; margin:0; text-wrap:balance;
+  font-size:clamp(2.1rem,6.4vw,4rem); line-height:1.12; letter-spacing:-.01em; max-width:14ch;
+}
+h1 span{display:block; font-weight:500; font-size:.5em; letter-spacing:.08em; margin-top:.55em}
+.maxim{display:none}
+@media (min-width:780px){
+  .hero{grid-template-columns:auto 1fr auto; align-items:center; column-gap:2rem}
+  .kicker,h1{grid-column:2}
+  .maxim{
+    display:block; grid-row:1 / span 2; writing-mode:vertical-rl; font-family:var(--brush);
+    font-size:1.7rem; letter-spacing:.3em; color:var(--ink); margin:0;
+    padding:.9rem .35rem; border-block:2px solid var(--ink);
+  }
+  .maxim.l{grid-column:1} .maxim.r{grid-column:3}
+}
+
+/* ---------- the clip, mounted as a hanging scroll ---------- */
+.scroll{position:relative; width:min(100%,25rem); margin-inline:auto}
+.mount{
+  position:relative; background:var(--ai);
+  padding:clamp(2rem,7vw,3rem) clamp(.9rem,4vw,1.5rem);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.55);
+}
+.mount > svg{position:absolute; inset:0; width:100%; height:100%}
+.asa{fill:none; stroke:var(--mount-line); stroke-width:1}
+.clip{
+  position:relative; aspect-ratio:9/16; max-width:100%; background:var(--screen);
+  border:6px solid var(--gold); outline:1px solid var(--screen); outline-offset:-7px;
+  display:grid; place-items:center; overflow:hidden;
+}
+.clip video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:var(--screen)}
+.rod{height:14px; margin:0 -10px; background:var(--rod); border-radius:7px}
+.rod.top{height:8px; border-radius:4px; margin:0 -4px}
+
+.wait{display:flex; flex-direction:column; align-items:center; gap:1.1rem; padding:1rem; text-align:center; color:var(--screen-fg)}
+.eyes{display:flex; gap:clamp(1.5rem,7vw,3.5rem)}
+.eye{width:clamp(3.2rem,13vw,6rem); aspect-ratio:2.5/1; background:var(--screen-fg); border-radius:90% 12% 90% 12%; transform:rotate(9deg); animation:blink 5.5s infinite}
+.eye + .eye{border-radius:12% 90% 12% 90%; transform:rotate(-9deg)}
+@keyframes blink{0%,45%,49%,100%{scale:1 1} 47%{scale:1 .08}}
+.wait p{margin:0; font-size:.95rem; line-height:1.5; color:var(--screen-soft)}
+.wait strong{display:block; font-family:var(--display); font-weight:500; font-size:1.15rem; color:var(--screen-fg)}
+@media (prefers-reduced-motion:reduce){.eye{animation:none}}
+
+/* ---------- description on washi ---------- */
+.sheet{
+  background:var(--paper); border:1px solid var(--gold); outline:1px solid var(--gold); outline-offset:-8px;
+  padding:clamp(1.75rem,6vw,3.25rem) clamp(1.5rem,6vw,3.5rem);
+  display:flex; flex-direction:column; gap:1.5rem; min-width:0;
+}
+.sheet p{margin:0; max-width:64ch}
+.sheet .lead{font-size:1.08rem}
+.claps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.claps li{display:grid; grid-template-columns:auto 1fr; gap:1.1rem 1.25rem; align-items:start; padding-block:1.25rem; border-top:1px solid var(--rule)}
+.claps li:last-child{border-bottom:1px solid var(--rule)}
+.seal{
+  width:3.25rem; aspect-ratio:1; display:grid; place-items:center; background:var(--shu); color:var(--seal-fg);
+  font-family:var(--brush); font-size:1.75rem; line-height:1; border-radius:3px;
+  box-shadow:inset 0 0 0 2px var(--shu), inset 0 0 0 3px var(--seal-fg);
+}
+.claps p{min-width:0}
+.claps b{font-family:var(--display); font-weight:800; font-size:1.1rem}
+.jp{font-family:var(--brush); color:var(--shu); white-space:nowrap}
+.close{font-family:var(--display); font-weight:500; font-size:1.12rem; color:var(--ink)}
+
+/* ---------- real battle paintings, kept faint behind everything ---------- */
+body{position:relative}
+.bg{position:absolute; inset:0; z-index:-1; display:grid; grid-template-rows:1fr 1fr; overflow:hidden; pointer-events:none;
+  mix-blend-mode:var(--art-blend); opacity:var(--art-op); filter:var(--art-filter)}
+.bg img{display:block; width:100%; height:100%; max-width:none; min-height:0; object-fit:cover;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.bg img:first-child{object-position:50% 0; -webkit-mask-image:linear-gradient(#000 88%,transparent); mask-image:linear-gradient(#000 88%,transparent)}
+.credit{max-width:46rem; font-size:.78rem; line-height:1.5; color:var(--ink); font-weight:500; margin:.6rem 0 0}
+
+/* ---------- language tabs ---------- */
+.desc{display:flex; flex-direction:column; min-width:0}
+.tabs{display:flex; gap:.4rem; padding-left:clamp(.75rem,3vw,1.5rem)}
+.tab{
+  font:500 1rem/1 var(--display); letter-spacing:.06em; color:var(--ink); cursor:pointer;
+  padding:.8rem 1.4rem .75rem; min-width:6.5rem; background:transparent;
+  border:1px solid var(--ink); border-bottom:0; border-radius:4px 4px 0 0; margin-bottom:-1px; position:relative;
+}
+.tab:hover{background:var(--mist)}
+.tab[aria-selected="true"]{background:var(--paper); border-color:var(--gold); font-weight:800; z-index:1; box-shadow:inset 0 3px 0 var(--shu)}
+.tab:focus-visible{outline:2px solid var(--shu); outline-offset:2px}
+.panel{display:flex; flex-direction:column; gap:1.5rem; min-width:0}
+.panel:focus-visible{outline:2px solid var(--shu); outline-offset:6px}
+.panel[hidden]{display:none}
+.panel[lang="ja"]{line-height:1.95}
+.panel[lang="ja"] p{max-width:40em}
+
+/* ---------- foot ---------- */
+.foot{display:flex; flex-direction:column; align-items:center; gap:.35rem; text-align:center}
+.foot .jp{font-size:1.5rem; letter-spacing:.2em; color:var(--ink)}
+.foot small{font-size:.9rem; color:var(--ink); letter-spacing:.04em}
+.waves{display:block; width:100%; height:72px; border-top:3px solid var(--wave-line)}
+.wv circle{fill:var(--wave-fill); stroke:var(--wave-line); stroke-width:1.4}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="asanoha" width="40" height="69.28" patternUnits="userSpaceOnUse">
+      <path class="asa" d="M0 0H40M0 34.64H40M0 0L20 34.64L40 0M0 69.28L20 34.64L40 69.28M0 0L20 11.55L40 0M20 11.55V34.64M0 0V23.09L20 34.64M0 23.09L-20 34.64M40 0V23.09L20 34.64M40 23.09L60 34.64M0 69.28L20 57.74L40 69.28M20 57.74V34.64M0 69.28V46.19L20 34.64M0 46.19L-20 34.64M40 69.28V46.19L20 34.64M40 46.19L60 34.64"/>
+    </pattern>
+    <g id="wave" class="wv"><circle r="23.3"/><circle r="17.5"/><circle r="11.7"/><circle r="5.9"/></g>
+    <pattern id="seigaiha" width="48" height="24" patternUnits="userSpaceOnUse">
+      <use href="#wave" x="0" y="0"/><use href="#wave" x="48" y="0"/>
+      <use href="#wave" x="24" y="12"/>
+      <use href="#wave" x="0" y="24"/><use href="#wave" x="48" y="24"/>
+      <use href="#wave" x="24" y="36"/>
+    </pattern>
+
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true"><img src="bg-kawanakajima.jpg" alt=""><img src="bg-sekigahara.jpg" alt=""></div>
+<div class="wrap">
+  <header class="hero">
+    <span class="mist a"></span><span class="mist b"></span><span class="mist c"></span>
+    <p class="maxim l" lang="ja" aria-hidden="true">礼に始まり</p>
+    <p class="kicker" lang="ja">侍ロボット</p>
+    <h1>Meet Nobuyuki<span>The Samurai Robot</span></h1>
+    <p class="maxim r" lang="ja" aria-hidden="true">礼に終わる</p>
+  </header>
+
+  <section class="scroll" aria-label="Clip of Nobuyuki">
+    <div class="rod top"></div>
+    <div class="mount">
+      <svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#asanoha)"/></svg>
+      <div class="clip">
+        <video src="nobuyuki.mp4" poster="nobuyuki-poster.jpg" controls loop muted autoplay playsinline aria-label="Nobuyuki, a red four-legged robot in a samurai helmet, turning on the spot"></video>
+      </div>
+    </div>
+    <div class="rod"></div>
+  </section>
+
+  <div class="desc">
+  <div class="tabs" role="tablist" aria-label="Description language">
+    <button class="tab" type="button" role="tab" id="tab-en" aria-controls="desc-en" aria-selected="true">English</button>
+    <button class="tab" type="button" role="tab" id="tab-ja" aria-controls="desc-ja" aria-selected="false" tabindex="-1" lang="ja">日本語</button>
+  </div>
+  <main class="sheet">
+    <div class="panel" id="desc-en" role="tabpanel" aria-labelledby="tab-en" tabindex="0" lang="en">
+    <p class="lead">Nobuyuki is a small four-legged robot that is built to behave like a samurai. When it is switched on, a pair of samurai eyes appears on its screen. The eyes blink and look around, close when it bows, and flash during its strikes. A few seconds later, Nobuyuki greets you with a traditional rei <span class="jp" lang="ja">礼</span> bow and then waits for you to clap.</p>
+
+    <ul class="claps">
+      <li>
+        <span class="seal" lang="ja" aria-hidden="true">一</span>
+        <p><b>If you clap once</b> – it waves its front leg, marches left and right with firm stamps, and holds a sword salute.</p>
+      </li>
+      <li>
+        <span class="seal" lang="ja" aria-hidden="true">二</span>
+        <p><b>If you clap twice</b> – it performs a kneeling bow called zarei <span class="jp" lang="ja">座礼</span>, a sword salute, and a quiet shinobi <span class="jp" lang="ja">忍び</span> creep, and then finishes with a bow.</p>
+      </li>
+      <li>
+        <span class="seal" lang="ja" aria-hidden="true">三</span>
+        <p><b>If you clap three times</b> – it performs a one-minute samurai dance. The dance includes bows, bounces, stomps, hip twists, a spin, a front and back rock, a leg ripple, a ready stance called kamae <span class="jp" lang="ja">構え</span>, and a strong kiai <span class="jp" lang="ja">気合</span> stamp.</p>
+      </li>
+    </ul>
+
+    <p>Nobuyuki listens to the sound directly, so it can recognise loud or soft claps and quick or slow ones. It ignores claps while it is moving.</p>
+    <p class="close">Please give it a clap and watch it perform.</p>
+    </div>
+
+    <div class="panel" id="desc-ja" role="tabpanel" aria-labelledby="tab-ja" tabindex="0" lang="ja" hidden>
+    <p class="lead">ノブユキは、侍のようにふるまう小さな四足歩行ロボットです。電源を入れると、画面に侍の目が現れます。目はまばたきをしてあたりを見回し、お辞儀のときには閉じ、打ち込みのときにはきらりと光ります。数秒後、ノブユキは伝統的な「礼」であいさつをし、あなたが手をたたくのを待ちます。</p>
+
+    <ul class="claps">
+      <li>
+        <span class="seal" aria-hidden="true">一</span>
+        <p><b>手を1回たたくと</b> – 前足を振り、力強く足を踏み鳴らしながら左右に行進し、刀礼の姿勢をとります。</p>
+      </li>
+      <li>
+        <span class="seal" aria-hidden="true">二</span>
+        <p><b>手を2回たたくと</b> – 「座礼」と呼ばれる正座での礼、刀礼、そして静かな忍び足を披露し、最後に礼をして終わります。</p>
+      </li>
+      <li>
+        <span class="seal" aria-hidden="true">三</span>
+        <p><b>手を3回たたくと</b> – 1分間の侍の舞を披露します。舞には、礼、跳ねる動き、足踏み、腰のひねり、回転、前後の揺れ、足を波のように動かす動き、「構え」と呼ばれる臨戦の姿勢、そして力強い気合の踏み込みが含まれます。</p>
+      </li>
+    </ul>
+
+    <p>ノブユキは音を直接聞き取るので、大きな拍手も小さな拍手も、速い拍手もゆっくりした拍手も聞き分けることができます。動いている間は拍手に反応しません。</p>
+    <p class="close">ぜひ手をたたいて、ノブユキの演技をご覧ください。</p>
+    </div>
+  </main>
+  </div>
+
+  <footer class="foot">
+    <span class="jp" lang="ja">礼に始まり、礼に終わる</span>
+    <small>It begins with a bow and ends with a bow.</small>
+    <p class="credit">Background paintings: <i>Kawanakajima no kassen</i>, an Edo-period woodblock print of the Battle of Kawanakajima (Library of Congress), and the <i>Sekigahara Kassen Byōbu</i> folding screen (Gifu History Museum). Both are public-domain images from Wikimedia Commons.</p>
+  </footer>
+</div>
+<svg class="waves" aria-hidden="true"><rect width="100%" height="100%" fill="url(#seigaiha)"/></svg>
+<script>
+(function(){
+  var tabs=[document.getElementById('tab-en'),document.getElementById('tab-ja')];
+  function show(t,focus){
+    tabs.forEach(function(b){
+      var on=b===t;
+      b.setAttribute('aria-selected',on?'true':'false');
+      b.tabIndex=on?0:-1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus)t.focus();
+    try{localStorage.setItem('nobuyuki-lang',t.id)}catch(e){}
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){show(b)});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(tabs[1-i],true)}
+    });
+  });
+  try{if(localStorage.getItem('nobuyuki-lang')==='tab-ja')show(tabs[1])}catch(e){}
+})();
+</script>
+</body>
+</html>
